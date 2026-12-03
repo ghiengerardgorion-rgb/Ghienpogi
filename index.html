@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemberCare - Membership System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>💎 MemberCare</h2>
+    <p class="menu-title">MAIN MENU</p>
+    <a href="index.html" class="active">📊 Dashboard</a>
+    <a href="#members">👥 Members</a>
+    <a href="#add">➕ Add Member</a>
+    <a href="project.html">📁 About Project</a>
+</div>
+
+<div class="main">
+    <header>
+        <div>
+            <h1>Membership Dashboard</h1>
+            <p>Welcome to MemberCare Management System!</p>
+        </div>
+        <div class="admin">👤 Administrator</div>
+    </header>
+
+    <section class="cards">
+        <div class="card">
+            <span>Total Members</span>
+            <h2 id="total">0</h2>
+            <p>All registered members</p>
+        </div>
+
+        <div class="card">
+            <span>Active Members</span>
+            <h2 id="active">0</h2>
+            <p>Currently active</p>
+        </div>
+
+        <div class="card">
+            <span>Expiring Soon</span>
+            <h2 id="expiring">0</h2>
+            <p>Within 7 days</p>
+        </div>
+
+        <div class="card">
+            <span>Expired Members</span>
+            <h2 id="expired">0</h2>
+            <p>Membership expired</p>
+        </div>
+    </section>
+
+    <section class="panel" id="add">
+        <h2>➕ Register New Member</h2>
+
+        <form id="memberForm">
+            <input type="hidden" id="editIndex">
+
+            <input type="text" id="memberId"
+                placeholder="Member ID" required>
+
+            <input type="text" id="name"
+                placeholder="Full Name" required>
+
+            <input type="email" id="email"
+                placeholder="Email Address" required>
+
+            <input type="tel" id="phone"
+                placeholder="Phone Number" required>
+
+            <select id="plan" required>
+                <option value="">Select Membership Plan</option>
+                <option>Monthly</option>
+                <option>Quarterly</option>
+                <option>Yearly</option>
+            </select>
+
+            <label class="date-label">Membership Expiration Date</label>
+            <input type="date" id="expiry" required>
+
+            <button type="submit" id="saveBtn">
+                Register Member
+            </button>
+
+            <button type="button" id="cancelBtn"
+                onclick="resetForm()" hidden>
+                Cancel
+            </button>
+        </form>
+    </section>
+
+    <section class="panel" id="members">
+        <h2>👥 Members Data Table</h2>
+
+        <input type="search" id="search"
+            placeholder="Search member by name or ID..."
+            oninput="displayMembers()">
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Member ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Plan</th>
+                        <th>Expiration</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="memberList"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 MemberCare | Membership Management System
+    </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
